@@ -27,10 +27,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: awalsh128/cache-apt-pkgs-action@v2
-        with:
-          packages: docker-ce
-
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: llvm-tools-preview
