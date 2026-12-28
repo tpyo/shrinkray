@@ -1,3 +1,4 @@
+use core::str::FromStr;
 use libvips::ops;
 use ring::hmac;
 use serde::{Deserialize, Deserializer, Serialize};
@@ -510,10 +511,10 @@ impl Default for Colour {
     }
 }
 
-impl TryFrom<&str> for Colour {
-    type Error = String;
+impl FromStr for Colour {
+    type Err = String;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         Self::from_hex(value)
     }
 }
